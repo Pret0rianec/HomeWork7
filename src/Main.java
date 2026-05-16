@@ -1,13 +1,115 @@
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 void main() {
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    IO.println(String.format("Hello and welcome!"));
-
-    for (int i = 1; i <= 5; i++) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        IO.println("i = " + i);
+    // Task_1
+    System.out.println("Task_1");
+    int firstFriday = 3;
+    for (int currentDay = 1; currentDay <= 31; currentDay++) {
+        if (currentDay == firstFriday || (currentDay - firstFriday) % 7 == 0) {
+            System.out.println("Сегодня пятница, " + currentDay + "-е число. Необходимо подготовить отчет.");
+        }
     }
+
+    // Task_2
+    System.out.println("Task_2_ver.1_do_while");
+    int startDistance = 0;
+    int totalDistance = 42195;
+    do {
+        int remainingDistance = totalDistance - startDistance;
+        System.out.println("Держитесь! Осталось " + remainingDistance + " метров");
+        startDistance += 500;
+    } while (startDistance < totalDistance);
+
+    System.out.println("Task_2_ver.2_for");
+    int allDistance = 42195;
+    for (int zeroDistance = 0; zeroDistance < allDistance; zeroDistance += 500) {
+        int remainingDistance = allDistance - zeroDistance;
+        System.out.println("Держитесь! Осталось " + remainingDistance + " метров");
+    }
+
+    // Task_3
+    System.out.println("Task_3_ver.1_while");
+    int budget = 500;
+    int totalDays = 0;
+    while (budget >= 100) {
+        if (totalDays % 5 == 0) {
+            System.out.println("День " + totalDays + ": бесплатный день (каждый пятый)");
+            totalDays++;
+            continue;
+        }
+        budget -= 100;
+        System.out.println("День " + totalDays + ": списано 100р, остаток бюджета: " + budget + "p");
+        totalDays++;
+        if (budget < 100) {
+            break;
+        }
+    }
+    System.out.println("Итого: автомобиль можно оставить на " + (totalDays - 1) + " дней.");
+
+    System.out.println("Task_3_ver.2_for");
+    int money = 500;
+    int parkingDay;
+    for (parkingDay = 1; money >= 100; parkingDay++) {
+        if (parkingDay % 5 == 0) {
+            System.out.println("День " + parkingDay + ": бесплатный день (каждый пятый)");
+            continue;
+        }
+        money -= 100;
+        System.out.println("День " + parkingDay + ": списано 100p, остаток бюджета: " + money + "p");
+        if (money < 100) {
+            break;
+        }
+    }
+    System.out.println("Итого: автомобиль можно оставить на " + parkingDay + " дней.");
+
+    // Task_4
+    System.out.println("Task_4");
+    int month = 0;
+    double total = 0.0;
+    while (true) {
+        month++;
+        total += 15000;
+        if (month % 6 == 0) {
+            double interest = total * 0.07;
+            total += interest;
+            System.out.printf("Месяц %d: +15000p + %.2fp (7%% процентов) → Итого: %.2fp%n",
+                    month, interest, total);
+        } else {
+            System.out.printf("Месяц %d: +15000p → Итого: %.2fp%n", month, total);
+        }
+        if (total >= 12_000_000) {
+            break;
+        }
+    }
+    System.out.println("\nЦель достигнута!");
+    System.out.println("Для накопления 12'000'000p потребуется " + month + " месяцев.");
+
+    // Task_5
+    System.out.println("Task_5");
+    int charge = 20;
+    int minute = 0;
+    int overheats = 0;
+    while (charge < 100 && overheats <= 3) {
+        minute++;
+        if (minute % 10 == 0) {
+            overheats++;
+            if (overheats > 3) {
+                break;
+            }
+            System.out.println("Перегрев на " + minute + " минуте. Зарядка приостановлена на 2 минуты.");
+            minute += 2;
+            continue;
+        }
+        charge += 2;
+        if (charge >= 100) {
+            charge = 100;
+            break;
+        }
+    }
+    if (overheats > 3) {
+        System.out.println("Зарядка прекращена. Текущий заряд: " + charge + "%");
+    } else {
+        System.out.println("Зарядка завершена. Полный заряд достигнут.");
+    }
+    System.out.println("Время зарядки составило " + minute + " минут.");
 }
