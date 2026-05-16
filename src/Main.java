@@ -11,8 +11,7 @@ void main() {
     }
 
     // Task_2
-    System.out.println("Task_2");
-    System.out.println("ver.1_do_while");
+    System.out.println("Task_2_ver.1_do_while");
     int startDistance = 0;
     int totalDistance = 42195;
     do {
@@ -21,7 +20,7 @@ void main() {
         startDistance += 500;
     } while (startDistance < totalDistance);
 
-    System.out.println("ver.2_for");
+    System.out.println("Task_2_ver.2_for");
     int allDistance = 42195;
     for (int zeroDistance = 0; zeroDistance < allDistance; zeroDistance += 500) {
         int remainingDistance = allDistance - zeroDistance;
@@ -29,45 +28,39 @@ void main() {
     }
 
     // Task_3
-    System.out.println("Task_3");
-    System.out.println("ver.1_while");
+    System.out.println("Task_3_ver.1_while");
     int budget = 500;
-    int day = 1;
     int totalDays = 0;
-    while (budget >= 100 || (day % 5 == 0 && budget > 0)) {
-        if (day % 5 == 0) {
-            System.out.println("День " + day + ": бесплатный день (каждый пятый)");
+    while (budget >= 100) {
+        if (totalDays % 5 == 0) {
+            System.out.println("День " + totalDays + ": бесплатный день (каждый пятый)");
             totalDays++;
-            day++;
             continue;
         }
         budget -= 100;
-        System.out.println("День " + day + ": списано 100р, остаток бюджета: " + budget + "p");
+        System.out.println("День " + totalDays + ": списано 100р, остаток бюджета: " + budget + "p");
         totalDays++;
-        day++;
         if (budget < 100) {
             break;
         }
     }
-    System.out.println("Итого: автомобиль можно оставить на " + totalDays + " дней.");
+    System.out.println("Итого: автомобиль можно оставить на " + (totalDays - 1) + " дней.");
 
-    System.out.println("ver.2_for");
+    System.out.println("Task_3_ver.2_for");
     int money = 500;
-    int allDays = 0;
-    for (int parkingDay = 1; money >= 100 || (parkingDay % 5 == 0 && money > 0); parkingDay++) {
+    int parkingDay;
+    for (parkingDay = 1; money >= 100; parkingDay++) {
         if (parkingDay % 5 == 0) {
             System.out.println("День " + parkingDay + ": бесплатный день (каждый пятый)");
-            allDays++;
             continue;
         }
         money -= 100;
         System.out.println("День " + parkingDay + ": списано 100p, остаток бюджета: " + money + "p");
-        allDays++;
         if (money < 100) {
             break;
         }
     }
-    System.out.println("Итого: автомобиль можно оставить на " + allDays + " дней.");
+    System.out.println("Итого: автомобиль можно оставить на " + parkingDay + " дней.");
 
     // Task_4
     System.out.println("Task_4");
